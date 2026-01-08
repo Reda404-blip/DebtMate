@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - DebtMate{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+  <h2 class="neon-text">Analytics</h2>
+
+  <div class="glass-card">
+    <h3>Totals</h3>
+    <p>Total spent: {{ '%.2f'|format(total_spent) }}</p>
+    <p>Total owed: {{ '%.2f'|format(total_owed) }}</p>
+  </div>
+
+  <div class="glass-card">
+    <h3>Spending by Category</h3>
+    {% if purchases_by_category %}
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for category, total in purchases_by_category %}
+            <tr>
+              <td>{{ category or 'Uncategorized' }}</td>
+              <td>{{ '%.2f'|format(total) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No category data yet.</p>
+    {% endif %}
+  </div>
+
+  <div class="glass-card">
+    <h3>Monthly Trend</h3>
+    {% if monthly_spending %}
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for month, total in monthly_spending %}
+            <tr>
+              <td>{{ month }}</td>
+              <td>{{ '%.2f'|format(total) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No monthly data yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+

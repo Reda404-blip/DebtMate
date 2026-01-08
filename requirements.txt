@@ -1,0 +1,6 @@
+Flask==3.0.3
+Flask-Limiter==3.8.0
+Flask-WTF==1.2.1
+SQLAlchemy==2.0.35
+Werkzeug==3.0.4
+gunicorn==22.0.0
